@@ -246,7 +246,7 @@ public submissions.
 U.S. Army Sergeant transitioning into software development
 through SkillBridge.
 
-[Connect with me on LinkedIn](www.linkedin.com/in/patrick-gouker)
+[Connect with me on LinkedIn](https://www.linkedin.com/in/patrick-gouker)
 
 ## Disclaimer
 
