@@ -13,20 +13,23 @@
 
 /* Dark mode is the default. Both themes share the typography and layout settings. */
 :root {
-  --color-background: #141312;
-  --color-surface: #1d1b19;
-  --color-text: #f5f1e8;
-  --color-text-muted: #b9b3aa;
-  --color-accent: #e8b872;
-  --color-border: #35312d;
-  --color-button-hover: #f0c98d;
-  --color-hero-glow: rgba(232, 184, 114, 0.08);
+  --color-background: #101814;
+  --color-surface: #1b2921;
+  --color-text: #f0f5ef;
+  --color-text-muted: #b3c4b7;
+  --color-accent: #c6a66b;
+  --color-border: #35483b;
+  --color-button-hover: #dbbc81;
 
+  /* Typography */
   --font-primary: "Manrope", sans-serif;
-  --font-accent: "Instrument Serif", serif;
   --font-signature: "Bad Script", cursive;
-  --font-highlight: "Lora", serif;
 
+  /* Responsive spacing */
+  --page-padding: clamp(1.25rem, 4vw, 3rem);
+  --section-spacing: clamp(4rem, 8vw, 7rem);
+
+  /* Layout */
   --max-width: 1200px;
   --border-radius: 12px;
 
@@ -37,16 +40,29 @@
 
 /* Checking the light mode control changes the variables for the entire page. */
 :root:has(#theme-toggle:checked) {
-  --color-background: #f7f5f0;
-  --color-surface: #fffdf9;
-  --color-text: #211f1c;
-  --color-text-muted: #625c54;
-  --color-accent: #895719;
-  --color-border: #ded8ce;
-  --color-button-hover: #704510;
-  --color-hero-glow: rgba(184, 125, 48, 0.09);
+  --color-background: #f5f7f4;
+  --color-surface: #e5ece6;
+  --color-text: #15271c;
+  --color-text-muted: #465e4e;
+  --color-accent: #77531e;
+  --color-border: #cbd8ce;
+  --color-button-hover: #593a10;
 
   color-scheme: light;
+}
+
+/* Leave space above sections when navigating through anchor links */
+
+html {
+  scroll-padding-top: 2rem;
+}
+
+/* Enable smooth scrolling when motion is permitted */
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }
 
 /* Global styles */
@@ -57,6 +73,30 @@ body {
   font-family: var(--font-primary);
   font-size: 1rem;
   line-height: 1.6;
+  /* Smooth transition when going from dark mode to light mode, and vice versa */
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
+}
+
+/* Text selection */
+::selection {
+  background-color: var(--color-accent);
+  color: var(--color-background);
+}
+
+/* Heading typography */
+h1,
+h2,
+h3 {
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+/* Improve paragraph wrapping */
+p {
+  text-wrap: pretty;
 }
 
 a {
@@ -90,8 +130,9 @@ img {
 
 /* Shared keyboard focus ring for links and controls. */
 :focus-visible {
-  outline: 2px solid var(--color-accent);
-  outline-offset: 4px;
+  outline: 3px solid var(--color-accent);
+  outline-offset: 5px;
+  border-radius: 4px;
 }
 
 /* Header and navigation */
@@ -99,53 +140,77 @@ img {
 .site-header {
   max-width: var(--max-width);
   margin: 0 auto;
-  padding: 1.5rem 2rem;
-  border-bottom: 1px solid var(--color-border);
+  padding: 1.5rem var(--page-padding);
 }
 
 .navbar {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 2rem;
 }
 
+/* Next Chapter wordmark */
 .logo {
   display: inline-flex;
   align-items: center;
-  gap: 0.75rem;
-  font-family: var(--font-accent);
-  font-size: 2rem;
-  font-weight: 400;
+  gap: 0.625rem;
+  font-size: clamp(1.25rem, 2vw, 1.625rem);
+  font-weight: 800;
+  letter-spacing: -0.045em;
   line-height: 1;
+  white-space: nowrap;
 }
 
 .logo-icon {
-  width: 2.5rem;
+  width: 2.125rem;
   height: auto;
   color: var(--color-accent);
   flex-shrink: 0;
 }
 
-/* The auto margin pushes the links and theme switch to the right of the logo. */
+/* Navigation links */
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 2rem;
+  gap: clamp(1.5rem, 3vw, 2.75rem);
   margin-left: auto;
-  margin-right: 2rem;
   list-style: none;
 }
 
 .nav-links a {
-  font-size: 1rem;
-  font-weight: 500;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
   color: var(--color-text-muted);
   transition: color 0.2s ease;
 }
 
+/* Underline appears beneath the selected navigation link */
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  bottom: 0.25rem;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background-color: var(--color-accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
 .nav-links a:hover,
 .nav-links a:focus-visible {
-  color: var(--color-accent);
+  color: var(--color-text);
+}
+
+.nav-links a:hover::after,
+.nav-links a:focus-visible::after {
+  transform: scaleX(1);
 }
 
 /* Theme toggle */
@@ -154,17 +219,16 @@ img {
   position: relative;
   display: inline-flex;
   align-items: center;
-  width: 2.75rem;
-  height: 2.75rem;
+  justify-content: space-between;
+  width: 4.75rem;
+  height: 2.5rem;
+  padding: 0.25rem;
   flex-shrink: 0;
   background-color: var(--color-surface);
   border: 1px solid var(--color-border);
-  border-radius: 50%;
+  border-radius: 999px;
   color: var(--color-text-muted);
   cursor: pointer;
-  transition:
-    color 0.2s ease,
-    border-color 0.2s ease;
 }
 
 /* The transparent checkbox covers the whole control and stays keyboard accessible. */
@@ -177,137 +241,308 @@ img {
   cursor: pointer;
 }
 
-.theme-icon {
-  width: 1.375rem;
-  height: 1.375rem;
+/* Sliding indicator */
+.theme-switch .thumb {
   position: absolute;
+  z-index: 1;
   top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
+  left: 0.25rem;
+  width: 1.875rem;
+  height: 1.875rem;
+  border-radius: 50%;
+  background-color: var(--color-accent);
+  transform: translateY(-50%);
+  pointer-events: none;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Slide the indicator to the right in light mode */
+
+#theme-toggle:checked ~ .thumb {
+  transform: translate(2.25rem, -50%);
+}
+
+.theme-icon {
+  position: relative;
+  z-index: 2;
+  width: 1.875rem;
+  height: 1.875rem;
+  padding: 0.375rem;
   fill: none;
   stroke: currentColor;
   stroke-width: 1.75;
   stroke-linecap: round;
   stroke-linejoin: round;
   pointer-events: none;
+  transition: color 0.3s ease;
 }
 
+/* Position the moon on the left and the sun on the right */
+.moon-icon {
+  order: -1;
+}
+
+/* Dark mode */
+
+#theme-toggle:not(:checked) ~ .moon-icon {
+  color: var(--color-background);
+}
+
+/* Light mode */
+
+#theme-toggle:checked ~ .sun-icon {
+  color: var(--color-background);
+}
+
+/* Highlight the switch on hover */
 .theme-switch:hover {
-  color: var(--color-accent);
   border-color: var(--color-accent);
 }
 
-/* Show focus on the visible circle because the checkbox itself is transparent. */
+/* Keyboard navigation */
 .theme-switch:has(input:focus-visible) {
-  outline: 2px solid var(--color-accent);
-  outline-offset: 4px;
+  outline: 3px solid var(--color-accent);
+  outline-offset: 5px;
 }
 
-/* Show the current theme. The sibling selectors rely on both icons following the checkbox. */
-.sun-icon {
-  display: none;
-}
+/* Introduction and transition timeline */
 
-#theme-toggle:checked ~ .moon-icon {
-  display: none;
-}
-
-#theme-toggle:checked ~ .sun-icon {
-  display: block;
-}
-
-/* Hero section */
-
-.hero {
+.intro {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  align-items: start;
+  gap: clamp(3rem, 7vw, 7rem);
   max-width: var(--max-width);
   margin: 0 auto;
-  padding: 6rem 2rem;
-  text-align: center;
-  background: radial-gradient(
-    ellipse at center,
-    var(--color-hero-glow),
-    transparent 70%
-  );
+  padding: clamp(3rem, 5vw, 5rem) var(--page-padding) var(--section-spacing);
 }
 
-.hero-label {
+/* Hero Section */
+
+.hero {
   display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 1rem;
-  margin-bottom: 1.5rem;
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--color-accent);
+  flex-direction: column;
+  align-items: flex-start;
 }
 
-/* Draw the lines on either side of the label without adding decorative HTML. */
-.hero-label::before,
-.hero-label::after {
-  content: "";
-  width: 3rem;
-  height: 1px;
-  background-color: var(--color-accent);
-  opacity: 0.5;
-}
+/* Main headline */
 
-/* Scale the headline with the viewport while keeping a minimum and maximum size. */
 .hero h1 {
-  max-width: 1100px;
-  margin: 0 auto 1.5rem;
-  font-size: clamp(3rem, 5.5vw, 4.75rem);
+  font-size: clamp(3.5rem, 6.5vw, 6rem);
   font-weight: 800;
-  line-height: 1.1;
-  letter-spacing: -0.04em;
+  line-height: 1.02;
+  letter-spacing: -0.055em;
+  margin-bottom: 1.75rem;
 }
 
-/* Keep “starts here.” together when the heading wraps. */
-.hero h1 span {
-  font-family: var(--font-highlight);
-  font-weight: 500;
-  font-style: italic;
-  color: var(--color-accent);
-  letter-spacing: -0.03em;
-  white-space: nowrap;
-}
+/* Introduction */
 
-.hero-description {
-  max-width: 650px;
-  margin: 0 auto 2.5rem;
-  font-size: 1.125rem;
-  line-height: 1.7;
+.hero p {
+  max-width: 42ch;
+  font-size: clamp(1rem, 1.25vw, 1.1875rem);
+  line-height: 1.75;
   color: var(--color-text-muted);
+  margin-bottom: 2rem;
 }
 
 /* Primary button */
 
-.btn-primary {
+.primary {
   display: inline-flex;
   align-items: center;
-  gap: 0.75rem;
-  padding: 1rem 2rem;
+  justify-content: center;
+  min-height: 3.25rem;
+  padding: 0.875rem 1.75rem;
   background-color: var(--color-accent);
   color: var(--color-background);
   font-size: 1rem;
   font-weight: 700;
-  border-radius: var(--border-radius);
+  letter-spacing: -0.015em;
+  border-radius: 8px;
   transition:
     background-color 0.2s ease,
-    transform 0.2s ease;
+    transform 0.15s ease;
 }
 
-.btn-primary:hover {
+/* Hover feedback */
+
+.primary:hover {
   background-color: var(--color-button-hover);
-  transform: translateY(-2px);
 }
 
-.btn-primary:focus-visible {
-  outline: 2px solid var(--color-text);
-  outline-offset: 4px;
+/* Press feedback */
+.primary:active {
+  transform: scale(0.97);
 }
 
+/* Transition timeline */
+
+#timeline {
+  min-width: 0;
+  interpolate-size: allow-keywords;
+}
+
+/* Timeline heading */
+
+#timeline h2 {
+  margin-bottom: 2rem;
+  font-size: clamp(1.5rem, 2.5vw, 2rem);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+}
+
+/* Individual milestones */
+
+#timeline details {
+  position: relative;
+  padding-left: 2rem;
+}
+
+/* Animate milestone expansion and collapse */
+
+#timeline details::details-content {
+  height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition:
+    height 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.3s ease,
+    content-visibility 0.4s allow-discrete;
+}
+
+/* Reveal expanded milestone content */
+
+#timeline details[open]::details-content {
+  height: auto;
+  opacity: 1;
+}
+
+/* Connect consecutive milestones */
+
+#timeline details:not(:last-of-type)::before {
+  content: "";
+  position: absolute;
+  top: 1.75rem;
+  bottom: -1.75rem;
+  left: 0.4375rem;
+  width: 2px;
+  background-color: var(--color-border);
+}
+
+/* Interactive milestone headings */
+
+#timeline summary {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 3.5rem;
+  font-size: 1.125rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.4;
+  list-style: none;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+/* Remove the default disclosure triangle in Safari */
+
+#timeline summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Milestone markers */
+
+#timeline summary::before {
+  content: "";
+  position: absolute;
+  top: 1.75rem;
+  left: -2rem;
+  width: 1rem;
+  height: 1rem;
+  background-color: var(--color-background);
+  border: 2px solid var(--color-accent);
+  border-radius: 50%;
+  transform: translateY(-50%);
+  transition: background-color 0.2s ease;
+}
+
+/* Highlight the expanded milestone */
+#timeline details[open] summary::before {
+  background-color: var(--color-accent);
+}
+
+/* Expand and collapse indicator */
+
+#timeline summary::after {
+  content: "";
+  width: 0.625rem;
+  height: 0.625rem;
+  margin-right: 0.25rem;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg);
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  flex-shrink: 0;
+}
+
+/* Rotate the indicator when expanded */
+
+#timeline details[open] summary::after {
+  transform: rotate(225deg);
+}
+
+/* Highlight interactive and expanded milestones */
+
+#timeline summary:hover,
+#timeline summary:focus-visible,
+#timeline details[open] summary {
+  color: var(--color-accent);
+}
+
+/* Expand milestone descriptions */
+
+#timeline details p {
+  max-width: 48ch;
+  margin-bottom: 0.75rem;
+  font-size: 1rem;
+  line-height: 1.75;
+  color: var(--color-text-muted);
+}
+
+/* Official resource links */
+
+#timeline details a {
+  display: inline-block;
+  margin-bottom: 1.25rem;
+  padding: 0.25rem 0;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+}
+
+/* Emphasize links during interaction */
+
+#timeline details a:hover,
+#timeline details a:focus-visible {
+  text-decoration-thickness: 2px;
+}
+
+/* Timeline disclaimer */
+
+#timeline .note {
+  margin-top: 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--color-border);
+  font-size: 0.875rem;
+  line-height: 1.65;
+  color: var(--color-text-muted);
+}
 /* Resources section */
 
 .resources {
@@ -522,6 +757,11 @@ img {
     max-width: 300px;
     margin: 0 auto;
   }
+
+  .intro {
+    grid-template-columns: 1fr;
+    gap: 3.5rem;
+  }
 }
 
 /* Mobile layout */
@@ -549,31 +789,8 @@ img {
     font-size: 0.875rem;
   }
 
-  .hero {
-    padding: 4rem 1.25rem;
-  }
-
-  .hero-label {
-    font-size: 0.6875rem;
-    gap: 0.75rem;
-  }
-
-  .hero-label::before,
-  .hero-label::after {
-    width: 2rem;
-  }
-
-  .hero h1 {
-    font-size: clamp(2.5rem, 10vw, 3.5rem);
-  }
-
-  .hero-description {
-    font-size: 1rem;
-    margin-bottom: 2rem;
-  }
-
-  .btn-primary {
-    padding: 0.875rem 1.75rem;
+  .primary {
+    width: 100%;
   }
 
   .resource-grid {
@@ -622,15 +839,30 @@ img {
 
 /* Keep hover colors while removing movement from the button, cards and arrows. */
 @media (prefers-reduced-motion: reduce) {
-  .btn-primary,
+  #timeline summary,
+  #timeline summary::before,
+  #timeline summary::after,
+  body,
+  .theme-switch .thumb,
+  .theme-icon,
+  .primary,
   .resource-card,
   .card-arrow {
     transition: none;
   }
 
-  .btn-primary:hover,
+  .primary:active,
   .resource-card:hover,
   .resource-card:hover .card-arrow {
     transform: none;
+  }
+
+  .nav-links a,
+  .nav-links a::after {
+    transition: none;
+  }
+
+  #timeline details::details-content {
+    transition: none;
   }
 }

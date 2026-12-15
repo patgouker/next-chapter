@@ -4,7 +4,9 @@
     <!-- Document metadata -->
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
     <title>Next Chapter | Army Transition Guide</title>
+
     <meta
       name="description"
       content="A free, independent guide helping Soldiers transition from the Army to civilian life through career, education, benefits, and financial resources."
@@ -15,9 +17,9 @@
 
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://fonts.gstatic.com" />
     <link
-      href="https://fonts.googleapis.com/css2?family=Bad+Script&family=Instrument+Serif&family=Lora:ital,wght@1,500&family=Manrope:wght@400;500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Bad+Script&family=Manrope:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
 
@@ -30,7 +32,7 @@
     <a href="#main-content" class="skip-link">Skip to main content</a>
 
     <!-- Header and navigation -->
-    <header class="site-header">
+    <header class="site-header" id="top">
       <nav class="navbar" aria-label="Main">
         <!-- Site logo -->
         <a href="index.html" class="logo">
@@ -55,19 +57,27 @@
           Next Chapter
         </a>
 
-        <!-- Main navigation links -->
+        <!-- Main navigation links, links going to html are either currently in progress of design or completed, the id selector brings the user to the grid cards on the main page until the page is built -->
         <ul class="nav-links">
-          <li><a href="pages/timeline.html">Timeline</a></li>
-          <li><a href="pages/career.html">Career</a></li>
-          <li><a href="pages/benefits.html">Benefits</a></li>
+          <li><a href="#timeline">Timeline</a></li>
+          <li><a href="#career">Career</a></li>
+          <li><a href="#benefits">Benefits</a></li>
           <li><a href="#about">About</a></li>
         </ul>
 
         <!-- CSS-controlled light and dark mode toggle -->
         <label class="theme-switch">
-          <input type="checkbox" id="theme-toggle" aria-label="Light mode" />
+          <input
+            type="checkbox"
+            role="switch"
+            id="theme-toggle"
+            aria-label="Light mode"
+          />
 
-          <!-- Light mode indicator -->
+          <!-- Sliding indicator -->
+          <span class="thumb" aria-hidden="true"></span>
+
+          <!-- Light mode icon -->
           <svg
             class="theme-icon sun-icon"
             viewBox="0 0 24 24"
@@ -80,7 +90,7 @@
             <path d="M5 19 L6.5 17.5 M17.5 6.5 L19 5" />
           </svg>
 
-          <!-- Dark mode indicator -->
+          <!-- Dark mode icon -->
           <svg
             class="theme-icon moon-icon"
             viewBox="0 0 24 24"
@@ -94,124 +104,136 @@
 
     <!-- Main page content -->
     <main id="main-content">
-      <!-- Hero section -->
-      <section class="hero">
-        <p class="hero-label">Army Transition Guide</p>
+      <!-- Introduction and transition timeline -->
+      <div class="intro">
+        <!-- Hero Section -->
+        <section class="hero">
+          <h1>Life after<br />the Army</h1>
 
-        <h1>Your next chapter <span>starts here.</span></h1>
+          <p>
+            Start with your separation date. Work backward to plan your last
+            year in uniform and your first steps as a civilian.
+          </p>
 
-        <p class="hero-description">
-          Getting out of the Army comes with a lot of questions. Know what to
-          do, when to do it, and where to find the resources you need.
-        </p>
+          <!-- Primary call to action -->
+          <a class="primary" href="#topics">Browse resources</a>
+        </section>
 
-        <!-- Primary call to action -->
-        <a href="pages/timeline.html" class="btn-primary">
-          Start your transition
-          <span aria-hidden="true">&rarr;</span>
-        </a>
-      </section>
+        <!-- Transition timeline -->
+        <section id="timeline" aria-labelledby="dates">
+          <h2 id="dates">Before you separate</h2>
 
-      <!-- Transition resources -->
-      <section class="resources">
-        <h2>Explore by topic</h2>
-
-        <div class="resource-grid">
-          <!-- Career -->
-          <a href="pages/career.html" class="resource-card">
-            <svg class="resource-icon" viewBox="0 0 24 24" aria-hidden="true">
-              <rect x="3" y="7" width="18" height="14" rx="2" />
-              <path d="M8 7 V5 Q8 3 10 3 H14 Q16 3 16 5 V7" />
-              <path d="M3 12 Q12 16 21 12" />
-              <path d="M12 13 V16" />
-            </svg>
-            <h3>Career</h3>
+          <!-- One year before separation-->
+          <details>
+            <summary>365 days out</summary>
             <p>
-              Build your résumé, prepare for interviews, and find civilian
-              employment.
+              Complete your self-assessment, initial individual counseling and
+              pre-separation briefing by this point. If you have less time,
+              contact your Transition Assistance Program (TAP) counselor now.
             </p>
-            <span class="card-arrow" aria-hidden="true">&rarr;</span>
-          </a>
+
+            <a
+              href="https://www.armytap.army.mil/sites/default/wcmtfiles/2026-06/Commanders%20Fact%20Sheet_0.pdf"
+              >Army TAP deadline (PDF)</a
+            >
+          </details>
+
+          <!-- VA disability claim filing window-->
+          <details>
+            <summary>180 to 90 days out</summary>
+            <p>
+              If you plan to file a VA disability claim, check whether you
+              qualify for Benefits Delivery at Discharge (BDD). This is the
+              filing window for BDD.
+            </p>
+
+            <a
+              href="https://www.va.gov/disability/how-to-file-claim/when-to-file/pre-discharge-claim/"
+              >Check VA eligibility and filing options</a
+            >
+          </details>
+
+          <!-- Capstone completion -->
+          <details>
+            <summary>90 days out</summary>
+            <p>
+              Complete your TAP Capstone by this point. Ask your counselor to
+              review your transition plan with you and confirm what you still
+              need to finish.
+            </p>
+
+            <a
+              href="https://home.army.mil/lee/9617/7922/2401/AR-600-81-2026.pdf#page=16"
+              >Army Capstone Guidance (PDF)</a
+            >
+          </details>
+
+          <!-- Timeline disclaimer -->
+          <p class="note">
+            Planning a separation from active duty? Confirm your dates with your
+            TAP counselor.
+          </p>
+        </section>
+      </div>
+      <!-- Transition resource directory -->
+      <section id="topics" class="split">
+        <h2>Resources by topic</h2>
+
+        <ul class="directory">
+          <!-- Career-->
+          <li id="career">
+            <a href="https://www.va.gov/careers-employment/"
+              ><strong>Career</strong
+              ><span>Explore job training and career counseling</span
+              ><small>VA</small></a
+            >
+          </li>
 
           <!-- VA Benefits -->
-          <a href="pages/benefits.html" class="resource-card">
-            <svg class="resource-icon" viewBox="0 0 24 24" aria-hidden="true">
-              <path
-                d="M14 2 H6 Q4 2 4 4 V20 Q4 22 6 22 H18 Q20 22 20 20 V8 Z"
-              />
-              <path d="M14 2 V8 H20" />
-              <path d="M8 15 L11 18 L16 12" />
-            </svg>
-            <h3>VA Benefits</h3>
-            <p>
-              Understand the claims process, prepare for exams, and explore your
-              earned benefits.
-            </p>
-            <span class="card-arrow" aria-hidden="true">&rarr;</span>
-          </a>
+          <li id="benefits">
+            <a href="https://www.va.gov/disability/"
+              ><strong>VA Benefits</strong
+              ><span>Learn how to file a disability claim</span
+              ><small>VA</small></a
+            >
+          </li>
 
           <!-- Education -->
-          <a href="pages/education.html" class="resource-card">
-            <svg class="resource-icon" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M2 9 L12 4 L22 9 L12 14 Z" />
-              <path d="M6 11 V17 Q12 21 18 17 V11" />
-              <path d="M22 9 V16" />
-            </svg>
-            <h3>Education</h3>
-            <p>
-              Explore the GI Bill, professional certifications, and career
-              training programs.
-            </p>
-            <span class="card-arrow" aria-hidden="true">&rarr;</span>
-          </a>
+          <li id="education">
+            <a href="https://www.va.gov/education/">
+              <strong>Education</strong><span>Compare GI Bill and training</span
+              ><small>VA</small>
+            </a>
+          </li>
 
           <!-- Finances -->
-          <a href="pages/finances.html" class="resource-card">
-            <svg class="resource-icon" viewBox="0 0 24 24" aria-hidden="true">
-              <path
-                d="M20 8 V6 Q20 4 18 4 H5 Q3 4 3 6 V18 Q3 20 5 20 H20 V16"
-              />
-              <path d="M3 8 H20 V11" />
-              <rect x="14" y="11" width="8" height="5" rx="1" />
-              <circle cx="17" cy="13.5" r="0.5" />
-            </svg>
-            <h3>Finances</h3>
-            <p>
-              Plan your civilian budget, compare salaries, and prepare for your
-              first paycheck.
-            </p>
-            <span class="card-arrow" aria-hidden="true">&rarr;</span>
-          </a>
+          <li id="finances">
+            <a
+              href="https://www.militaryonesource.mil/financial-legal/personal-finance/"
+              ><strong>Finances</strong
+              ><span>Build a budget for civilian life</span
+              ><small>Military OneSource</small></a
+            >
+          </li>
 
-          <!-- Healthcare -->
-          <a href="pages/healthcare.html" class="resource-card">
-            <svg class="resource-icon" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M12 21 L4 13 C-2 7 6 0 12 6 C18 0 26 7 20 13 Z" />
-              <path d="M3 12 H8 L10 9 L13 15 L15 12 H21" />
-            </svg>
-            <h3>Healthcare</h3>
-            <p>
-              Understand your coverage options and prepare for changes in your
-              healthcare.
-            </p>
-            <span class="card-arrow" aria-hidden="true">&rarr;</span>
-          </a>
+          <!--Healthcare -->
+          <li id="healthcare">
+            <a href="https://www.va.gov/health-care/">
+              <strong>Health care</strong>
+              <span>Check eligibility for VA health care</span>
+              <small>VA</small>
+            </a>
+          </li>
 
           <!-- Relocation -->
-          <a href="pages/relocation.html" class="resource-card">
-            <svg class="resource-icon" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M2 11 L12 3 L22 11" />
-              <path d="M5 9 V21 H19 V9" />
-              <path d="M10 21 V14 H14 V21" />
-            </svg>
-            <h3>Relocation</h3>
-            <p>
-              Plan your move, explore housing options, and settle into a new
-              community.
-            </p>
-            <span class="card-arrow" aria-hidden="true">&rarr;</span>
-          </a>
-        </div>
+          <li id="relocation">
+            <a href="https://www.militaryonesource.mil/moving-pcs/">
+              <strong>Relocation</strong>
+              <span>Find moving and housing resources</span>
+              <small>Military OneSource</small>
+            </a>
+          </li>
+        </ul>
       </section>
 
       <!-- About the project -->
@@ -272,7 +294,7 @@
     <footer class="site-footer">
       <div class="footer-content">
         <!-- Footer logo and homepage link -->
-        <a href="index.html" class="logo">
+        <a href="#top" class="logo" aria-label="Next Chapter, back to top">
           <svg
             class="logo-icon"
             viewBox="0 0 48 40"
@@ -296,17 +318,21 @@
 
         <!-- Official government resources -->
         <nav class="footer-links" aria-label="Official resources">
-          <a href="https://www.va.gov/">VA.gov</a>
-          <a href="https://www.army.mil">U.S. Army</a>
+          <a href="https://www.armytap.army.mil/">Army TAP</a>
+          <a href="https://www.va.gov/">Veterans Affairs</a>
           <a href="https://www.militaryonesource.mil/">Military OneSource</a>
-          <a href="https://www.dol.gov/agencies/vets">DOL Veterans</a>
+          <a href="https://www.dol.gov/agencies/vets"
+            >Veterans' Employment and Training Service</a
+          >
         </nav>
 
         <!-- Independence disclaimer -->
+        <!-- Independence disclaimer -->
         <p class="disclaimer">
-          Next Chapter is an independent resource and is not affiliated with or
-          endorsed by the Department of Defense, the Department of Veterans
-          Affairs, or the U.S. Army.
+          Next Chapter is an independent project created by a U.S. Army Soldier.
+          It is not affiliated with or endorsed by the Department of Defense,
+          the Department of Veterans Affairs, or the U.S. Army. Always confirm
+          requirements and deadlines with official sources.
         </p>
 
         <!-- Copyright -->
