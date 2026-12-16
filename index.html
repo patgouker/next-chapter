@@ -12,12 +12,12 @@
       content="A free, independent guide helping Soldiers transition from the Army to civilian life through career, education, benefits, and financial resources."
     />
 
-    <!-- Website favicon -->
+    <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" href="images/favicon.svg" />
 
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Bad+Script&family=Manrope:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
@@ -35,7 +35,7 @@
     <header class="site-header" id="top">
       <nav class="navbar" aria-label="Main">
         <!-- Site logo -->
-        <a href="index.html" class="logo">
+        <a href="#top" class="logo">
           <svg
             class="logo-icon"
             viewBox="0 0 48 40"
@@ -57,7 +57,7 @@
           Next Chapter
         </a>
 
-        <!-- Main navigation links, links going to html are either currently in progress of design or completed, the id selector brings the user to the grid cards on the main page until the page is built -->
+        <!-- Main navigation -->
         <ul class="nav-links">
           <li><a href="#timeline">Timeline</a></li>
           <li><a href="#career">Career</a></li>
@@ -103,10 +103,10 @@
     </header>
 
     <!-- Main page content -->
-    <main id="main-content">
+    <main id="main-content" tabindex="-1">
       <!-- Introduction and transition timeline -->
       <div class="intro">
-        <!-- Hero Section -->
+        <!-- Hero section -->
         <section class="hero">
           <h1>Life after<br />the Army</h1>
 
@@ -123,7 +123,7 @@
         <section id="timeline" aria-labelledby="dates">
           <h2 id="dates">Before you separate</h2>
 
-          <!-- One year before separation-->
+          <!-- One year before separation -->
           <details>
             <summary>365 days out</summary>
             <p>
@@ -138,7 +138,7 @@
             >
           </details>
 
-          <!-- VA disability claim filing window-->
+          <!-- VA disability claim filing window -->
           <details>
             <summary>180 to 90 days out</summary>
             <p>
@@ -157,14 +157,15 @@
           <details>
             <summary>90 days out</summary>
             <p>
-              Complete your TAP Capstone by this point. Ask your counselor to
-              review your transition plan with you and confirm what you still
-              need to finish.
+              Complete your TAP Capstone no later than 90 days before
+              separation. Review your transition plan with your TAP counselor
+              and make sure your commander or designated representative
+              completes the final verification.
             </p>
 
             <a
               href="https://home.army.mil/lee/9617/7922/2401/AR-600-81-2026.pdf#page=16"
-              >Army Capstone Guidance (PDF)</a
+              >Army Capstone guidance (PDF)</a
             >
           </details>
 
@@ -175,34 +176,36 @@
           </p>
         </section>
       </div>
+
       <!-- Transition resource directory -->
       <section id="topics" class="split">
         <h2>Resources by topic</h2>
 
         <ul class="directory">
-          <!-- Career-->
+          <!-- Career -->
           <li id="career">
-            <a href="https://www.va.gov/careers-employment/"
-              ><strong>Career</strong
-              ><span>Explore job training and career counseling</span
-              ><small>VA</small></a
-            >
+            <a href="https://www.va.gov/careers-employment/">
+              <strong>Career</strong>
+              <span>Explore job training and career counseling</span>
+              <small>VA</small>
+            </a>
           </li>
 
-          <!-- VA Benefits -->
+          <!-- VA disability -->
           <li id="benefits">
-            <a href="https://www.va.gov/disability/"
-              ><strong>VA Benefits</strong
-              ><span>Learn how to file a disability claim</span
-              ><small>VA</small></a
-            >
+            <a href="https://www.va.gov/disability/">
+              <strong>VA disability</strong>
+              <span>Learn how to file a disability claim</span>
+              <small>VA</small>
+            </a>
           </li>
 
           <!-- Education -->
           <li id="education">
             <a href="https://www.va.gov/education/">
-              <strong>Education</strong><span>Compare GI Bill and training</span
-              ><small>VA</small>
+              <strong>Education</strong>
+              <span>Explore GI Bill benefits and training options</span>
+              <small>VA</small>
             </a>
           </li>
 
@@ -210,13 +213,14 @@
           <li id="finances">
             <a
               href="https://www.militaryonesource.mil/financial-legal/personal-finance/"
-              ><strong>Finances</strong
-              ><span>Build a budget for civilian life</span
-              ><small>Military OneSource</small></a
             >
+              <strong>Finances</strong>
+              <span>Build a budget for civilian life</span>
+              <small>Military OneSource</small>
+            </a>
           </li>
 
-          <!--Healthcare -->
+          <!-- Health care -->
           <li id="healthcare">
             <a href="https://www.va.gov/health-care/">
               <strong>Health care</strong>
@@ -293,7 +297,7 @@
     <!-- Footer -->
     <footer class="site-footer">
       <div class="footer-content">
-        <!-- Footer logo and homepage link -->
+        <!-- Footer logo and back-to-top link -->
         <a href="#top" class="logo" aria-label="Next Chapter, back to top">
           <svg
             class="logo-icon"
@@ -326,7 +330,6 @@
           >
         </nav>
 
-        <!-- Independence disclaimer -->
         <!-- Independence disclaimer -->
         <p class="disclaimer">
           Next Chapter is an independent project created by a U.S. Army Soldier.
