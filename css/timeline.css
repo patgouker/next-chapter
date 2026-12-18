@@ -1,0 +1,312 @@
+/* Timeline introduction */
+.timeline-intro {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: clamp(3rem, 5vw, 5rem) var(--page-padding) 3rem;
+}
+
+.timeline-intro h1 {
+  margin-bottom: 1.5rem;
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  font-weight: var(--weight-bold);
+  line-height: 1.08;
+  letter-spacing: -0.045em;
+}
+
+.timeline-intro p {
+  max-width: 58ch;
+  font-size: var(--text-lead);
+  font-weight: var(--weight-regular);
+  line-height: var(--leading-body);
+  color: var(--color-text-muted);
+}
+
+/* Timeline layout */
+.timeline-layout {
+  display: grid;
+  grid-template-columns: 30% minmax(0, 1fr);
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 var(--page-padding) var(--section-spacing);
+  align-items: start;
+}
+
+/* Sticky milestone navigation */
+.timeline-nav {
+  position: sticky;
+  top: 7rem;
+  padding-right: 2rem;
+}
+
+.timeline-nav h2 {
+  margin-bottom: 1rem;
+  font-size: 1rem;
+  font-weight: var(--weight-bold);
+}
+
+/* Timeline content */
+.timeline-content {
+  min-width: 0;
+}
+
+/* Space between milestones */
+.timeline-section + .timeline-section {
+  margin-top: clamp(3rem, 5vw, 5rem);
+}
+
+/* Timeline section headings */
+.timeline-section h2 {
+  margin-bottom: 1.25rem;
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  font-weight: var(--weight-bold);
+  letter-spacing: -0.04em;
+  line-height: var(--leading-heading);
+}
+
+/* Separate individual tasks */
+.timeline-section details {
+  border-bottom: 1px solid var(--color-border);
+}
+
+.timeline-section details:first-of-type {
+  border-top: 1px solid var(--color-border);
+}
+
+/* Expandable task headings */
+.timeline-section summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  min-height: 4rem;
+  padding: 1.25rem 0;
+  font-size: clamp(1rem, 1.4vw, 1.1875rem);
+  font-weight: var(--weight-bold);
+  line-height: 1.45;
+  letter-spacing: -0.02em;
+  list-style: none;
+  cursor: pointer;
+  transition: color var(--duration-fast) ease;
+}
+
+/* Remove the default disclosure triangle */
+.timeline-section summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Expand and collapse chevron */
+.timeline-section summary::after {
+  content: "";
+  width: 0.625rem;
+  height: 0.625rem;
+  margin-right: 0.25rem;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg);
+  transition: transform var(--duration-slow) var(--ease-standard);
+  flex-shrink: 0;
+}
+
+/* Rotate the chevron when expanded */
+.timeline-section details[open] summary::after {
+  transform: rotate(225deg);
+}
+
+/* Interactive task feedback */
+.timeline-section summary:hover,
+.timeline-section summary:focus-visible,
+.timeline-section details[open] summary {
+  color: var(--color-accent);
+}
+
+/* Important deadlines */
+.timeline-section summary small {
+  display: block;
+  margin-top: 0.5rem;
+  font-size: var(--text-small);
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0;
+  color: var(--color-accent);
+}
+
+/* Expanded task information */
+.task-content {
+  max-width: 65ch;
+  padding-bottom: 1.5rem;
+  color: var(--color-text-muted);
+  line-height: var(--leading-body);
+}
+
+/* Spacing between paragraphs */
+.task-content p + p {
+  margin-top: 1rem;
+}
+
+/* Official resource links */
+.task-content a {
+  display: inline-block;
+  margin-top: 1rem;
+  color: var(--color-accent);
+  font-weight: var(--weight-semibold);
+  text-decoration: underline;
+  text-underline-offset: 0.25rem;
+  transition: color var(--duration-fast) ease;
+}
+
+.task-content a:hover {
+  color: var(--color-button-hover);
+}
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .timeline-section summary,
+  .timeline-section summary::after,
+  .task-content a {
+    transition: none;
+  }
+}
+
+/* Timeline milestones */
+.timeline-milestones {
+  list-style: none;
+}
+
+/* Individual milestone */
+.timeline-milestones li {
+  position: relative;
+}
+
+/* Milestone navigation links */
+.timeline-milestones a {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-height: 4rem;
+  color: var(--milestone-color, var(--color-text-muted));
+  font-weight: var(--weight-semibold);
+  text-decoration: var(--milestone-decoration, none);
+  text-underline-offset: 0.3em;
+  transition: color var(--duration-fast) ease;
+}
+
+/* Milestone circles */
+.timeline-milestones a::before {
+  content: "";
+  position: relative;
+  z-index: 1;
+  width: 1rem;
+  height: 1rem;
+  flex-shrink: 0;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  background-color: var(--milestone-color, var(--color-background));
+  transition:
+    background-color var(--duration-normal) ease,
+    border-color var(--duration-normal) ease;
+}
+
+/* Vertical progress line connecting milestones */
+.timeline-milestones li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0.4375rem;
+  width: 0.125rem;
+  height: 100%;
+  pointer-events: none;
+  background-color: var(--color-border);
+  background-image: linear-gradient(var(--color-accent), var(--color-accent));
+  background-repeat: no-repeat;
+  background-size: 100% var(--line-fill, 0%);
+  transition: background-size var(--duration-normal) ease;
+}
+
+/* Hover and keyboard feedback */
+.timeline-milestones a:hover,
+.timeline-milestones a:focus-visible {
+  color: var(--color-accent);
+  text-decoration: underline;
+}
+
+/* Scroll-driven milestone tracking */
+@supports (scroll-target-group: auto) and
+  selector(li:has(~ li > a:target-current)) {
+  .timeline-milestones {
+    scroll-target-group: auto;
+  }
+
+  /* Fill previous milestones and connecting lines */
+  .timeline-milestones li:has(~ li > a:target-current) {
+    --milestone-color: var(--color-accent);
+    --line-fill: 100%;
+  }
+
+  /* Highlight the current milestone */
+  .timeline-milestones a:target-current {
+    --milestone-color: var(--color-accent);
+    --milestone-decoration: underline;
+  }
+}
+
+/* Click-based fallback for browsers without scroll tracking */
+@supports not (
+  (scroll-target-group: auto) and selector(li:has(~ li > a:target-current))
+) {
+  /* Fill previous milestones and connecting lines */
+  .timeline-layout:has(#career:target) .timeline-milestones li:first-child,
+  .timeline-layout:has(#benefits:target)
+    .timeline-milestones
+    li:nth-child(-n + 2),
+  .timeline-layout:has(#final:target) .timeline-milestones li:nth-child(-n + 3),
+  .timeline-layout:has(#after:target)
+    .timeline-milestones
+    li:nth-child(-n + 4) {
+    --milestone-color: var(--color-accent);
+    --line-fill: 100%;
+  }
+
+  /* Highlight the selected milestone */
+  .timeline-layout:has(#early:target) .timeline-milestones a[href="#early"],
+  .timeline-layout:has(#career:target) .timeline-milestones a[href="#career"],
+  .timeline-layout:has(#benefits:target)
+    .timeline-milestones
+    a[href="#benefits"],
+  .timeline-layout:has(#final:target) .timeline-milestones a[href="#final"],
+  .timeline-layout:has(#after:target) .timeline-milestones a[href="#after"] {
+    --milestone-color: var(--color-accent);
+    --milestone-decoration: underline;
+  }
+}
+
+/* Disable sticky navigation on short screens */
+@media (max-height: 32rem) {
+  .timeline-nav {
+    position: static;
+  }
+}
+
+/* Mobile timeline layout */
+@media (max-width: 50rem) {
+  .timeline-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+  }
+
+  .timeline-nav {
+    position: static;
+    padding-right: 0;
+  }
+
+  .timeline-milestones a {
+    min-height: 3rem;
+  }
+}
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .timeline-milestones a,
+  .timeline-milestones a::before,
+  .timeline-milestones li:not(:last-child)::after {
+    transition: none;
+  }
+}

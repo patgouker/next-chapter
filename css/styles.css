@@ -266,6 +266,15 @@ img {
   transform: scaleX(1);
 }
 
+/* Highlight the current page in the navigation */
+.nav-links a[aria-current="page"] {
+  color: var(--color-accent);
+}
+
+.nav-links a[aria-current="page"]::after {
+  transform: scaleX(1);
+}
+
 /* Theme toggle */
 .theme-switch {
   position: relative;
