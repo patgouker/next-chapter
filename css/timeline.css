@@ -34,7 +34,7 @@
 /* Sticky milestone navigation */
 .timeline-nav {
   position: sticky;
-  top: 7rem;
+  top: calc(var(--sticky-top) + 7rem);
   padding-right: 2rem;
 }
 
