@@ -97,7 +97,22 @@
 
 /* Anchor navigation */
 html {
-  scroll-padding-top: 6rem;
+  /* Room the sticky header needs. Compact navigation overrides both values. */
+  --header-min-width: 42rem;
+  --header-clearance: 6rem;
+
+  /* 0px keeps the header stuck to the top of the screen. When enlarged text
+     leaves too little room, the value drops far below zero and the header
+     scrolls away instead. Rem units respond to text size. Pixels don't. */
+  --sticky-top: min(
+    0px,
+    (100vw - var(--header-min-width)) * 100,
+    (var(--max-width) - 50rem) * 100,
+    (100vh - 32rem) * 100
+  );
+
+  /* Keep link targets below the header, or near the top when it isn't sticky. */
+  scroll-padding-top: max(0.5rem, var(--sticky-top) + var(--header-clearance));
 }
 
 /* Enable smooth scrolling when motion is permitted. */
@@ -183,7 +198,7 @@ img {
 /* Sticky site header */
 .site-header {
   position: sticky;
-  top: 0;
+  top: var(--sticky-top);
   z-index: 50;
   background-color: var(--color-background);
   border-bottom: 1px solid var(--color-border);
@@ -812,7 +827,8 @@ img {
 /* 43.75em is 700px at the default text size and grows with the browser's setting. */
 @media (max-width: 43.75em) {
   html {
-    scroll-padding-top: 9rem;
+    --header-min-width: 20rem;
+    --header-clearance: 9rem;
   }
 
   .navbar {
