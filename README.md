@@ -145,12 +145,18 @@ During development, I identified and corrected several issues.
 | The sticky header covered content during navigation                   | Adjusted scroll padding for desktop and mobile layouts       |
 | Timeline progress only updated when a milestone was selected          | Added scroll-responsive tracking with a click-based fallback |
 | Timeline tasks appeared outside the intended grid column              | Corrected the HTML nesting and content container             |
+| Enlarged text pushed the logo, navigation and switch off the screen   | Let the logo and navigation wrap when space runs out         |
+| The sticky header covered headings when text was enlarged             | Let the header scroll away when it needs too much space      |
 
 I also tested keyboard navigation, theme switching, expandable
 timeline entries and reduced-motion preferences on the homepage.
 
 Desktop testing of the Timeline page confirmed that milestone
 indicators advance as users scroll through the page in Chrome.
+
+Claude Code helped find, fix and test the two enlarged-text problems.
+Both pages were checked at 100% and 200% text size, from 320px to
+1440px wide, in Chromium, Firefox and WebKit.
 
 Additional browser, mobile and accessibility testing is planned
 before the first public release.
