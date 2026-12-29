@@ -11,6 +11,12 @@ and relocation information.
 
 **Built with:** HTML, CSS and SVG
 
+Start with the [homepage](index.html) for three deadline reminders
+and six resource categories. The main action opens the
+[Timeline](pages/timeline.html), which has 13 expandable tasks across
+five stages. Career, Benefits and About currently point to sections
+on the homepage. The Benefits shortcut goes to VA disability.
+
 ## Why I Built It
 
 I started building Next Chapter while preparing to leave the Army
@@ -67,8 +73,8 @@ The homepage organizes official resources into six categories.
 
 ### Navigation and Appearance
 
-- Light and dark themes
-- Sticky navigation
+- Dark theme by default with a light option for the current page
+- Navigation that stays in view when there is enough room
 - Scroll-responsive milestone tracking
 - Expandable tasks with visible deadlines
 - Responsive layouts for desktop, tablet and mobile devices
@@ -158,8 +164,22 @@ Claude Code helped find, fix and test the two enlarged-text problems.
 Both pages were checked at 100% and 200% text size, from 320px to
 1440px wide, in Chromium, Firefox and WebKit.
 
-Additional browser, mobile and accessibility testing is planned
-before the first public release.
+### Known limitations
+
+[Pull request #9](https://github.com/patgouker/next-chapter/pull/9)
+records the browser tests and two remaining cases.
+
+- With custom text spacing, the header can cover up to 29px of a
+  linked heading at widths of 320–345px and 701–740px.
+- At 320px in WebKit, forcing the root font size to 200% in CSS can
+  push part of the main heading below the viewport. The browser’s
+  own text-size setting passed this check.
+
+Physical phones, Safari on Apple devices and screen readers still
+need testing. The [testing checklist](https://github.com/patgouker/next-chapter/issues/3)
+tracks the remaining work. The [source review](https://github.com/patgouker/next-chapter/issues/5)
+includes three Timeline links that currently lead to the same Army
+TAP homepage.
 
 ### Lighthouse Results
 
@@ -211,7 +231,7 @@ remaining before separation.
 | Page     | Purpose                                                   | Status      |
 | -------- | --------------------------------------------------------- | ----------- |
 | Home     | Transition overview and resource directory                | In progress |
-| Timeline | Separation milestones, deadlines and preparation guidance | In progress |
+| Timeline | Separation milestones, deadlines and preparation guidance | In review   |
 | Career   | SkillBridge, résumés, interviews and civilian employment  | Planned     |
 | Benefits | VA disability, education, health care and other benefits  | Planned     |
 | About    | Project background and purpose                            | Planned     |
